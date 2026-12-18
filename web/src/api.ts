@@ -9,6 +9,8 @@ export interface Reservation {
   slot: string;
   status: ReservationStatus;
   deposit: number;
+  /** 서버가 계산한 취소 허용 여부. 화면은 이 값만 따른다. */
+  cancellable: boolean;
 }
 
 export async function fetchReservations(): Promise<Reservation[]> {
