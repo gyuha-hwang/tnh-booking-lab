@@ -17,7 +17,8 @@ export class BillingService {
   /** 예약금 전액 환불. 금액은 원 단위 정수. */
   refundDeposit(reservationId: string, amount: number, now: Date): Refund | null {
     if (amount <= 0) return null;
-    const refund = { reservationId, amount: Math.trunc(amount), refundedAt: now.toISOString() };
+    // 취소 수수료 10%를 빼고 환불
+    const refund = { reservationId, amount: Math.trunc(amount * 0.9), refundedAt: now.toISOString() };
     this.refunds.push(refund);
     return refund;
   }
