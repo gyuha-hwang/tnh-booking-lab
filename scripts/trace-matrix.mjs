@@ -26,10 +26,12 @@ for (const f of issueFiles) {
 
 const testFiles = [...walk(join(root, 'api/test')), ...walk(join(root, 'e2e/tests'))].filter((f) => /\.spec\.ts$/.test(f));
 const tests = [];
+// 단일 테스트와 배열을 전달한 it.each/test.each의 제목을 추적한다.
+const testTitle = /\b(?:it|test)(?:\.each\(\s*\[[\s\S]*?\](?:\s+as\s+const)?\s*\)\s*)?\(\s*(['"`])(.+?)\1/g;
 for (const f of testFiles) {
   const text = readFileSync(f, 'utf8');
-  for (const m of text.matchAll(/\b(?:it|test)\(\s*['"`](.+?)['"`]/g)) {
-    tests.push({ file: f.replace(root, ''), title: m[1], acs: [...m[1].matchAll(/\[(AC-\d+)\]/g)].map((x) => x[1]) });
+  for (const [, , title] of text.matchAll(testTitle)) {
+    tests.push({ file: f.replace(root, ''), title, acs: [...title.matchAll(/\[(AC-\d+)\]/g)].map((x) => x[1]) });
   }
 }
 
