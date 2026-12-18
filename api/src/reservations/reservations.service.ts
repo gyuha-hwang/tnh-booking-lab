@@ -2,7 +2,7 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { BillingService } from '../billing/billing.service';
 import { Clock } from '../common/clock';
 import { CANCEL_CUTOFF_HOURS, decideCancel } from './cancel-policy';
-import { Reservation } from './reservation';
+import { Reservation, ReservationListItem } from './reservation';
 import { ReservationsRepository } from './reservations.repository';
 
 @Injectable()
@@ -13,8 +13,12 @@ export class ReservationsService {
     private readonly clock: Clock,
   ) {}
 
-  list(): Reservation[] {
-    return this.repo.findAll();
+  list(): ReservationListItem[] {
+    const now = this.clock.now();
+    return this.repo.findAll().map((r) => ({
+      ...r,
+      cancellable: decideCancel(r, now).allowed,
+    }));
   }
 
   policy() {
