@@ -1,8 +1,11 @@
-# 위험도 높음 경로: 여기 적힌 사람의 승인 없이는 머지되지 않게 브랜치 보호에서 「Require review from Code Owners」를 켠다.
-# 실습: @your-github-id 를 자기(또는 조원) GitHub 아이디로 바꾼다.
-/api/src/prescriptions/ @your-github-id
-/api/src/billing/ @your-github-id
-/.github/ @your-github-id
-/.claude/hooks/ @your-github-id
-/scripts/risk-tier.mjs @your-github-id
-/scripts/glob.mjs @your-github-id
+# 2-2 실습 포크에서 고위험 경로를 검토하는 코드 소유자
+/api/src/prescriptions/ @gyuha-hwang
+/api/src/billing/ @gyuha-hwang
+/api/src/privacy/ @gyuha-hwang
+/api/src/auth/ @gyuha-hwang
+/.github/ @gyuha-hwang
+/.claude/hooks/ @gyuha-hwang
+/.claude/agents/ @gyuha-hwang
+/.claude/settings.json @gyuha-hwang
+/scripts/risk-tier.mjs @gyuha-hwang
+/scripts/glob.mjs @gyuha-hwang

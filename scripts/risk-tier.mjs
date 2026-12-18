@@ -2,7 +2,7 @@
 // 바뀐 파일 목록으로 PR 위험 등급을 정한다.
 // 사용: node scripts/risk-tier.mjs [기준 브랜치=origin/main] [--json]
 //       git diff --name-only main | node scripts/risk-tier.mjs --stdin
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { matches } from './glob.mjs';
 
@@ -15,7 +15,9 @@ if (args.includes('--stdin')) {
   files = readFileSync(0, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
 } else {
   const base = args.find((a) => !a.startsWith('--')) ?? 'origin/main';
-  files = execSync(`git diff --name-only ${base}...HEAD`, { encoding: 'utf8' }).split('\n').filter(Boolean);
+  files = execFileSync('git', ['diff', '--name-only', '-z', `${base}...HEAD`], {
+    encoding: 'utf8',
+  }).split('\0').filter(Boolean);
 }
 
 const rows = files.map((file) => {

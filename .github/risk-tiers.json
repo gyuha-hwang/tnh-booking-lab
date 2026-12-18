@@ -6,12 +6,16 @@
       "paths": [
         "api/src/prescriptions/**",
         "api/src/billing/**",
+        "api/src/privacy/**",
+        "api/src/auth/**",
         ".github/**",
         ".claude/hooks/**",
+        ".claude/agents/**",
+        ".claude/settings.json",
         "scripts/risk-tier.mjs",
         "scripts/glob.mjs"
       ],
-      "why": "처방·투약·청구 경로와 게이트 자체(규칙·분류 스크립트·훅)"
+      "why": "처방·청구·개인정보·인증 및 검증·권한 정책"
     },
     {
       "tier": "low",
